@@ -1,11 +1,7 @@
-import { afterEach, describe, expect, test } from 'vitest'
+import { describe, expect, test } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
-import { ApolloClient, HttpLink, InMemoryCache } from '@apollo/client'
-import { ApolloProvider } from '@apollo/client/react'
 import App from './App.jsx'
-import { GRAPHQL_ENDPOINT } from './graphql/endpoint.js'
-
 
 describe('App', () => {
     test('renderiza la página de inicio, el navbar y el footer en la ruta /', () => {
@@ -20,11 +16,11 @@ describe('App', () => {
         expect(screen.getByRole('contentinfo')).toBeInTheDocument()
 
         expect(
-            screen.getByRole('heading', { level: 1, name: 'Bienvenido a ChileViajes' })
+            screen.getByRole('heading', { level: 1, name: 'Bienvenido a TotalFit' })
         ).toBeInTheDocument()
-        expect(screen.getByRole('link', { name: 'Explorar destinos' })).toHaveAttribute(
+        expect(screen.getByRole('link', { name: 'Explorar entrenamientos' })).toHaveAttribute(
             'href',
-            '/destinos'
+            '/entrenamientos'
         )
     })
 })

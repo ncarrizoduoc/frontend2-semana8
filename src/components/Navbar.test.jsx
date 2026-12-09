@@ -18,9 +18,9 @@ describe('Navbar', () => {
         expect(inicioLink).toHaveAttribute('href', '/')
 
         // Verificar link de la página de destinos
-        const destinosLink = screen.getByRole('link', { name: 'Destinos' })
+        const destinosLink = screen.getByRole('link', { name: 'Entrenamientos' })
         expect(destinosLink).toBeInTheDocument()
-        expect(destinosLink).toHaveAttribute('href', '/destinos')
+        expect(destinosLink).toHaveAttribute('href', '/entrenamientos')
     })
 
     test('inicia cerrado y se expande y contrae al presionar el botón en pantallas pequeñas', async () => {
@@ -35,18 +35,18 @@ describe('Navbar', () => {
         const toggleButton = screen.getByRole('button', { name: 'Alternar navegación' })
         const menu = document.getElementById(toggleButton.getAttribute('aria-controls'))
 
-        // Estado inicial: cerrado
+        // Inicia cerrado
         expect(toggleButton).toHaveAttribute('aria-expanded', 'false')
         expect(menu).toHaveClass('hidden')
         expect(menu).not.toHaveClass('block')
 
-        // Primer clic: se expande
+        // Se expande con el primer clic
         await user.click(toggleButton)
         expect(toggleButton).toHaveAttribute('aria-expanded', 'true')
         expect(menu).toHaveClass('block')
         expect(menu).not.toHaveClass('hidden')
 
-        // Segundo clic: se vuelve a cerrar
+        // Se contrae con el segundo clic
         await user.click(toggleButton)
         expect(toggleButton).toHaveAttribute('aria-expanded', 'false')
         expect(menu).toHaveClass('hidden')
@@ -65,11 +65,11 @@ describe('Navbar', () => {
         const toggleButton = screen.getByRole('button', { name: 'Alternar navegación' })
         const menu = document.getElementById(toggleButton.getAttribute('aria-controls'))
 
-        // Abrir y hacer clic en "Destinos"
+        // Abrir y hacer clic en "Entrenamientos"
         await user.click(toggleButton)
         expect(toggleButton).toHaveAttribute('aria-expanded', 'true')
 
-        await user.click(screen.getByRole('link', { name: 'Destinos' }))
+        await user.click(screen.getByRole('link', { name: 'Entrenamientos' }))
         expect(toggleButton).toHaveAttribute('aria-expanded', 'false')
         expect(menu).toHaveClass('hidden')
 
