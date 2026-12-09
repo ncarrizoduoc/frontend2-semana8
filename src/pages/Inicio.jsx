@@ -9,8 +9,8 @@ function Inicio() {
             <header className="mt-4 mb-12">
                 <div className="mx-auto mb-4 flex max-w-6xl flex-col items-center justify-center gap-6 px-4 md:flex-row">
                     <div className="w-full text-left md:mr-3">
-                        <h1 cy-data="inicio-titulo">Bienvenido a ChileViajes</h1>
-                        <p>¡La aerolínea más grande de Chile!</p>
+                        <h1 cy-data="inicio-titulo">Bienvenido a TotalFit</h1>
+                        <p>¡La aplicación de fitness más completa de Chile!</p>
                     </div>
                     <article className="grid w-full max-w-[540px] overflow-hidden rounded border-2 border-gray-200 bg-white shadow-sm md:grid-cols-[1fr_2fr]">
                         <img
@@ -19,12 +19,12 @@ function Inicio() {
                             alt="Imagen de vuelo"
                         />
                         <div className="flex flex-col justify-center items-center bg-gray-50 p-5">
-                            <h2 className="text-gray-900">¡Tu próximo viaje te espera!</h2>
+                            <h2 className="text-gray-900">¡Encuentra el entrenamiento perfecto para lograr tus metas!</h2>
                             <p className="mb-3 text-gray-700">
-                                ¡Viaja a dónde siempre soñaste, con la mejor calidad de servicio y precios insuperables!
+                                Ya sea que quieras perder peso, ganar músculo o simplemente mantenerte en forma, tenemos la rutina adecuada para ti.
                             </p>
-                            <Link to="/destinos" className="inline-flex w-fit items-center rounded bg-gray-700 px-3 py-2 text-white hover:bg-gray-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
-                                Explorar destinos
+                            <Link to="/entrenamientos" className="inline-flex w-fit items-center rounded bg-gray-700 px-3 py-2 text-white hover:bg-gray-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
+                                Explorar entrenamientos
                             </Link>
                         </div>
                     </article>
