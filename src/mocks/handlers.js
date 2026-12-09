@@ -1,12 +1,12 @@
 import { http, graphql, HttpResponse, delay } from 'msw';
-import destinosJson from '../data/destinos.json';
+import entrenamientosJson from '../data/entrenamientos.json';
 import { GRAPHQL_ENDPOINT } from '../graphql/endpoint';
 
 const apiGraphql = graphql.link(GRAPHQL_ENDPOINT);
 
 export const handlers = [
-    // Endpoint para obtener los destinos de viaje
-    http.get('/api/destinos', async ({ request }) => {
+    // Endpoint para obtener los entrenamientos
+    http.get('/api/entrenamientos', async ({ request }) => {
         await delay(1000); // Esperar 1 segundo para simular espera
         const url = new URL(request.url);
         const error = url.searchParams.get('error');
@@ -18,32 +18,32 @@ export const handlers = [
             return HttpResponse.json({ message: "Internal Server Error" }, { status: 500 })
         }
 
-        const destinos = destinosJson;
+        const entrenamientos = entrenamientosJson;
 
-        return HttpResponse.json(destinos);
+        return HttpResponse.json(entrenamientos);
     }),
 
-    apiGraphql.query("ObtenerDestino", async ({ variables }) => {
+    apiGraphql.query("ObtenerEntrenamiento", async ({ variables }) => {
         await delay(1000);
 
         if (variables?.simularError) {
             return HttpResponse.json({
                 errors: [
                     {
-                        message: "No se pudo obtener información del destino buscado.",
+                        message: "No se pudo obtener información del entrenamiento buscado.",
                         extensions: { code: "ERROR_SIMULADO" },
                     },
                 ],
             }, { status: 404 });
         }
 
-        const destino = destinosJson.find(
+        const entrenamiento = entrenamientosJson.find(
             (item) => String(item.id) === String(variables?.id)
         );
 
         return HttpResponse.json({
             data: {
-                destino: destino ?? null,
+                entrenamiento: entrenamiento ?? null,
             },
         });
     })

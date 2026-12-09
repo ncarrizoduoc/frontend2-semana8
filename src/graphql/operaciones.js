@@ -1,15 +1,20 @@
 import { gql } from "@apollo/client";
 
-export const OBTENER_DESTINO = gql`
-  query ObtenerDestino($id: ID!, $simularError: Boolean = false) {
-    destino(id: $id, simularError: $simularError) {
+export const OBTENER_ENTRENAMIENTO = gql`
+  query ObtenerEntrenamiento($id: ID!, $simularError: Boolean = false) {
+    entrenamiento(id: $id, simularError: $simularError) {
       id
-      ciudad
+      titulo
+      duracion
+      categoria
       img
-      pais
-      actividades
-      vuelos
-      hoteles
+      descripcion
+      ejercicios {
+        nombre
+        repeticiones
+        img
+        calorias
+      }
     }
   }
 `;
